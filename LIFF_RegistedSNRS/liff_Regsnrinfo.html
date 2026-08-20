@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Check Sensor Information</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function () {
+            // LineBot liff config
+            liff
+                .init({
+                    liffId: "1655614340-M63Enloy" // use own liffId
+
+                })
+                .then(() => {
+                    // Start to use liff's api
+                })
+                .catch((err) => {
+                    // Error happens during initialization
+                    //console.log(err.code, err.message);
+                });
+
+            // Button Action
+            $("#update").click(function (){
+                var mac = $("#mac").attr("data-value")
+                var connect = $("#connect").attr("data-value")
+                var loc = $("#location").attr("data-value")
+                var building = $("#building").attr("data-value")
+                var powertype = $("#powertype").attr("data-value")
+                var type = $("#type").attr("data-value")
+                var file = {
+                    "mac": mac, "conn": connect, "location": loc,
+                    "building": building, "powertype": powertype, "type": type
+                };
+                post("https://em2lab.comm.yzu.edu.tw:9000/updateReg",file)
+                setTimeout(function (){liff.closeWindow()},1000)
+            })
+
+            $("#edit").click(function (){
+                window.location.href = "https://em2lab.comm.yzu.edu.tw:9000/liff_reg"
+            })
+        });
+
+        function post(path, params, method='post') {
+            const form = document.createElement('form');
+            form.method = method;
+            form.action = path;
+
+            for (const key in params) {
+                if (params.hasOwnProperty(key)) {
+                    const hiddenField = document.createElement('input');
+                    hiddenField.type = 'hidden';
+                    hiddenField.name = key;
+                    hiddenField.value = params[key];
+
+                    form.appendChild(hiddenField);
+                }
+            }
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</head>
+<body>
+<div class="row" style="margin: 10px">
+    <div class="col-12" style="margin: 10px">
+        <h2>Registered Sensor Information</h2><br/>
+        <ul>
+            #Replace
+        </ul>
+        <button id="update" name="update">確認</button>
+        <button id="edit" name="edit">修改</button>
+    </div>
+</div>
+</body>
+</html>

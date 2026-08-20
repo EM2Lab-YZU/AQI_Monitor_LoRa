@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Sensor Register</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script>
+		var mac,loc,connect,building,c,type,file;
+		$(document).ready(function() {
+			//Get sensor data
+			$("#mac").on('change',function (){
+				mac = $(this).val()
+			})
+			$("[aria-label=lblbuilding]").on('change',function (){
+				building = $(this).val()
+				dynamicDropDown(building)
+			})
+			$("[aria-label=lbllocation]").on('change',function (){
+				loc = $(this).val()
+			})
+			$("[aria-label=lblconnect]").on('change',function (){
+				connect = $(this).val()
+			})
+			$("[aria-label=lblpowertype]").on('change',function (){
+				powertype = $(this).val()
+			})
+			$("[aria-label=lbltype]").on('change',function (){
+				type = $(this).val()
+			})
+
+
+			// LineBot liff config
+			liff
+					.init({
+						liffId: "1655614340-M63Enloy" // use own liffId
+
+					})
+					.then(() => {
+						// Start to use liff's api
+					})
+					.catch((err) => {
+						// Error happens during initialization
+						//console.log(err.code, err.message);
+					});
+
+			// Button Send Sensor Data
+			$("#reg").click(function () {
+				file = {
+					"mac": mac, "conn": connect, "location": loc,
+					"building": building, "powertype": powertype, "type": type
+				};
+				post("https://em2lab.comm.yzu.edu.tw:9000/regsnrsinfo",file)
+				// liff.closeWindow();
+
+			});
+		});
+
+
+		function post(path, params, method='post') {
+			const form = document.createElement('form');
+			form.method = method;
+			form.action = path;
+
+			for (const key in params) {
+				if (params.hasOwnProperty(key)) {
+					const hiddenField = document.createElement('input');
+					hiddenField.type = 'hidden';
+					hiddenField.name = key;
+					hiddenField.value = params[key];
+
+					form.appendChild(hiddenField);
+				}
+			}
+			document.body.appendChild(form);
+			form.submit();
+		}
+
+		//動態改變location選項
+		function dynamicDropDown(value){
+			createlocdic
+			if( value.length==0){
+				document.getElementById("location").innerHTML = "<option></option>"
+			}else{
+				var locoption =`<option value="" disabled selected>Choose Location</option>`;
+				for (locid in locdict[value]){
+					var locvalue = locdict[value][locid]
+					locoption += "<option value="+locvalue+">"+locvalue+"</option><br/>"
+				}
+				document.getElementById("location").innerHTML = "<option value='' disabled selected>Choose Location</option>"
+				document.getElementById("location").innerHTML = locoption
+
+			}
+
+
+
+		}
+	</script>
+</head>
+<body>
+	<div class="row" style="margin: 10px">
+		<div class="col-12" style="margin: 10px">
+		<label >MAC:</label>
+		<input type="text" id="mac" name="mac"><br/><br/>
+		<label id="lblbuilding">Building:</label>
+		<input id="building text" name="bulidingtext" aria-label="lblbuilding">
+		<select id="building" name="building" aria-label="lblbuilding">
+			<option value="" disabled selected>Choose Building</option>
+		  	##building
+		</select><br/><br/>
+		<label id="lbllocation">Location:</label>
+		<input id="location text" name="location text" aria-label="lbllocation">
+		<select id="location" name="location" aria-label="lbllocation">
+			<option value="" disabled selected>Choose Location</option>
+		</select><br/><br/>
+		<label id="lblconnect">Connect:</label>
+		<input id="connect text" name="connect text" aria-label="lblconnect">
+		<select id="connect" name="connect" aria-label="lblconnect">
+			<option hidden selected>Choose Connect Type</option>
+		    <option value="Wired">Wired</option>
+		    <option value="WiFi">WIFI</option>
+		    <option value="BT">BT</option>
+		    <option value="BLE">BLE</option>
+		    <option value="BLE5">BLE5</option>
+		    <option value="LoRa">LoRa</option>
+		    <option value="NB-IoT">NB-IoT</option>
+		    <option value="ZIgBee">ZIgBee</option>
+		</select><br/><br/>
+		<label id="lblpowertype">Power Type:</label>
+		<input id="powertype text" name="powertype text" aria-label="lblpowertype">
+		<select id="powertype" name="powertype" aria-label="lblpowertype">
+			<option hidden selected>Choose Power Type</option>
+		    <option value="cable">Cable</option>
+		    <option value="battery">Battery</option>
+		</select><br/><br/>
+		<label id="lbltype">Type / Unit:</label>
+		<input id="type text" name="type text" aria-label="lbltype">
+		<select id="type" name="type" aria-label="lbltype">
+			<option hidden selected>Choose Type</option>
+		    <option value="Temperature">Temperature (unit: degree C)</option>
+		    <option value="Relative Humidity">Relative Humidity (unit: %)</option>
+		    <option value="PM2.5">PM2.5 (unit: μg/m3)</option>
+		    <option value="CO2">CO2 (unit: ppm)</option>
+		    <option value="CO">CO (unit: ppm)</option>
+		    <option value="UV">UV (unit: W/m2)</option>
+		    <option value="TVOC">TVOC (unit: ppm)</option>
+		</select><br/><br/>
+			<button id="reg" name="reg" >Registered</button>
+		</div></div>
+
+</body>
+</html>

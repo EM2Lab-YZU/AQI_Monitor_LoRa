@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh-Hant-TW">
+<!--<![endif]-->
+<head>
+  <meta charset="UTF-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta name="description" content="空氣品質監測網，提供空氣品質監測、任務監測、空氣品質預報、作業規範、空品科普…等公開資訊。" /><meta name="author" content="行政院環境保護署－環境監測及資訊處" /><meta name="Copyright" content="版權歸環輿科技股份有限公司所有。All Rights Reserved Geographic Information Technology Co., LTD" /><meta name="Keywords" content="空氣品質監測網,監資處,air,空氣品質, 空氣, 品質,airtw,airnow,epa,Air quality,環境監測及資訊處,環保署" />
+    <!---==  Dublin Core Metadata -->
+    <meta name="DC.title" content="行政院環境保護署 - 空氣品質監測網" />
+  <meta name="DC.subject" content="空氣品質監測" /><meta name="DC.creator" content="行政院環境保護署" />
+<!--  <link rel="stylesheet" href="./public/css/article.css" />-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=2.0, user-scalable=yes" />
+  <title>
+	空氣品質標準法規
+</title>
+<style>
+        .mainmenu i.fa, .mainmenu i.fab, .mainmenu i.fal, i.far, .mainmenu i.fas {
+            margin-left: .5em;
+        }
+</style>
+  <script>
+    $(document).ready(function (){
+      //LineBot liff config
+      liff
+              .init({
+                liffId: "1655614340-WlapOg8z" // use own liffId
+
+              })
+              .then( () => {
+                // Start to use liff's api
+              })
+              .catch((err) => {
+                // Error happens during initialization
+                //console.log(err.code, err.message);
+              });
+    })
+    function post(path, params, method='post') {
+      const form = document.createElement('form');
+      form.method = method;
+      form.action = path;
+
+      for (const key in params) {
+        if (params.hasOwnProperty(key)) {
+          const hiddenField = document.createElement('input');
+          hiddenField.type = 'hidden';
+          hiddenField.name = key;
+          hiddenField.value = params[key];
+
+          form.appendChild(hiddenField);
+        }
+      }
+      document.body.appendChild(form);
+      form.submit();
+    }
+  </script>
+</head>
+<body >
+	<div id="Wrap" >
+    <main class="article">
+            <div id="Content">
+                <div class="mainCon">
+                	<div class="article_con article_rule">
+                	<div>
+                      <table style="border:3px #FFD382 dashed;" cellpadding="10" border='1'>
+                                <thead>
+                                  <tr>
+                                    <th>項目</th>
+                                    <th colspan="2">標準值</th>
+                                    <th>單位</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td rowspan="2">粒徑小於等於十微米（μm）之懸浮微粒（PM<sub>10</sub>）</td>
+                                    <td>日平均值或二十四小時值</td>
+                                    <td>100</td>
+                                    <td rowspan="2">μg／m<sup>3</sup> </td>
+                                  </tr>
+                                  <tr>
+                                    <td>年平均值</td>
+                                    <td>50</td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">粒徑小於等於二．五微米 （μm） 之細懸浮微粒 (PM<sub>2.5</sub>)</td>
+                                    <td>二十四小時值</td>
+                                    <td>35</td>
+                                    <td rowspan="2">μg／m<sup>3</sup></td>
+                                  </tr>
+                                  <tr>
+                                    <td>年平均值</td>
+                                    <td>15</td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">二氧化硫 (SO<sub>2</sub> )</td>
+                                    <td>小時平均值</td>
+                                    <td>0.075</td>
+                                    <td rowspan="2">ppm</td>
+                                  </tr>
+                                  <tr>
+									<td>年平均值</td>
+                                    <td>0.02</td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">二氧化氮 (NO<sub>2</sub>)</td>
+                                    <td>小時平均值</td>
+                                    <td>0.1</td>
+                                    <td rowspan="2">ppm</td>
+                                  </tr>
+                                  <tr>
+                                    <td>年平均值</td>
+                                    <td>0.03</td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">一氧化碳 (CO)</td>
+                                    <td>小時平均值</td>
+                                    <td>35</td>
+                                    <td rowspan="2">ppm</td>
+                                  </tr>
+                                  <tr>
+                                    <td>八小時平均值</td>
+                                    <td>9</td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">臭氧 (O<sub>3</sub>)</td>
+                                    <td>小時平均值</td>
+                                    <td>0.12</td>
+                                    <td rowspan="2">ppm</td>
+                                  </tr>
+                                  <tr>
+                                    <td>八小時平均值</td>
+                                    <td>0.06</td>
+                                  </tr>
+                                  <tr>
+                                    <td>鉛 (Pb)</td>
+                                    <td>三個月移動平均值</td>
+                                    <td>0.15</td>
+                                    <td>μg／m<sup>3</sup></td>
+                                  </tr>
+                                  <tr>
+                                    <td rowspan="2">總揮發性有機物質 (TVOC)</td>
+                                    <td>小時累積值</td>
+                                    <td>0.56</td>
+                                    <td rowspan="2">ppm</td>
+                                  </tr>
+                              </tbody>
+                            </table>
+                        </article>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

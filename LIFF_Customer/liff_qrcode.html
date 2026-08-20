@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function () {
+            //LineBot liff config
+            liff
+                .init({
+                    liffId: "1655614340-5e7okVq1" // use own liffId
+
+                })
+                .then( () => {
+                    // Start to use liff's api
+                })
+                .catch((err) => {
+                    // Error happens during initialization
+                    //console.log(err.code, err.message);
+                });
+            //Button Function
+            $("#close").click(function (){
+                post('https://em2lab.comm.yzu.edu.tw:9001/close_status',{"custid": "closeCustid"})
+                setTimeout(function (){liff.closeWindow()},1000)
+            })
+
+        })
+
+        function post(path, params, method='post') {
+            const form = document.createElement('form');
+            form.method = method;
+            form.action = path;
+
+            for (const key in params) {
+                if (params.hasOwnProperty(key)) {
+                    const hiddenField = document.createElement('input');
+                    hiddenField.type = 'hidden';
+                    hiddenField.name = key;
+                    hiddenField.value = params[key];
+
+                    form.appendChild(hiddenField);
+                }
+            }
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</head>
+<body>
+<div class="row" style="margin: 10px">
+    <div id="qr_code" class="col-12">
+        <img id="qr_img" height="300" border="300" src="qrhref"><br/><br/>
+        <input type="button" id="close" value="結束註冊" /><br/><br/>
+    </div>
+</div>
+</body>
+</html>

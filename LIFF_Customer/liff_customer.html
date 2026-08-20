@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Setting Notify</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script>
+        var custid,buliding
+        $(document).ready(function (){
+            $("#customer").on('change',function (){
+                custid = $(this).val()
+                buliding = $( "#customer option:selected" ).text()
+                alert(buliding)
+                alert(custid)
+            })
+            //LineBot liff config
+            liff
+                .init({
+                    liffId: "1655614340-5e7okVq1" // use own liffId
+
+                })
+                .then( () => {
+                    // Start to use liff's api
+                })
+                .catch((err) => {
+                    // Error happens during initialization
+                    //console.log(err.code, err.message);
+                });
+            //Click Btn Show QRcode
+            $("#showqrcode").click(function (){
+                var file={"custid":custid}
+                post("https://em2lab.comm.yzu.edu.tw:9001/liff_qrcode",file)
+            })
+        })
+        function post(path, params, method='post') {
+            const form = document.createElement('form');
+            form.method = method;
+            form.action = path;
+
+            for (const key in params) {
+                if (params.hasOwnProperty(key)) {
+                    const hiddenField = document.createElement('input');
+                    hiddenField.type = 'hidden';
+                    hiddenField.name = key;
+                    hiddenField.value = params[key];
+
+                    form.appendChild(hiddenField);
+                }
+            }
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</head>
+<body>
+<div class="row" style="margin: 10px">
+    <div id="select_building" class="col-12" style="margin: 10px">
+        <label for="customer">Customer : </label>
+        <select id="customer" name="customer">
+            <option hidden selected>Select Customer</option>
+            ##customer
+        </select><br/><br/>
+        <input type="button" id="showqrcode" value="Show QRcode" /><br/><br/>
+    </div>
+    <div id="qr_code" style="display: none"  class="col-12">
+        <img id="qr_img" height="300" border="300" src=""><br/><br/>
+        <input type="button" id="back" value="返回上一頁" /><br/><br/>
+    </div>
+</div>
+</body>
+</html>
