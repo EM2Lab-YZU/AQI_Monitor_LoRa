@@ -7,7 +7,7 @@ const cltDB = new Client({
 		user: 'smartsensing',
         host: 'localhost',
    	database: 'sensors', 
-   	password: 'EM2Lab',
+   	password: '[PASSWORD]',
 		port: 5432
 });
 

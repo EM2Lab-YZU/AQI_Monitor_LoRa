@@ -18,7 +18,7 @@ const cltDB = new Pool({
 	user: 'hywu',
 	host: 'localhost',
 	database: 'sensors',
-	password: 'Oc!(L2vp',
+	password: '[PASSWORD]',
 	port: 5432
         //idleTimeoutMillis:0,
 	//connectionTimeoutMillis: 0,

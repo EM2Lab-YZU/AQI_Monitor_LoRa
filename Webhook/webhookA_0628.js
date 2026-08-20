@@ -14,7 +14,7 @@ const cltDB = new Client({
     user: 'hywu',
     host: 'localhost',
     database: 'sensors',
-    password: 'Oc!(L2vp',
+    password: '[PASSWORD]',
     port: 5432
 });
 cltDB.connect(err => {

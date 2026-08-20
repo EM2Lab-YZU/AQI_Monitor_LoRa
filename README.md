@@ -107,7 +107,7 @@ All HTTPS servers share the same SSL certificate location:
 | **Host** | `localhost` |
 | **Port** | `5432` |
 | **User** | `hywu` (most programs) / `smartsensing` (app2DB) |
-| **Password** | `Oc!(L2vp` (hywu) / `EM2Lab` (smartsensing) |
+| **Password** | `[PASSWORD]` |
 
 ### 3.4 Common Dependencies
 
@@ -554,7 +554,7 @@ A **RESTful API server** designed for the mobile companion app. It provides two 
 |-----------|-------|
 | **HTTPS Port** | `9000` |
 | **Database User** | `smartsensing` |
-| **Database Password** | `EM2Lab` |
+| **Database Password** | `[PASSWORD]` |
 | **SSL Cert** | `/opt/SSL-CT/full_chain.pem` (note: `.pem` not `.crt`) |
 
 ### 9.4 API Endpoints

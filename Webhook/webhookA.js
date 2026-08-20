@@ -14,7 +14,7 @@ const cltDB = new Client({
     user: 'hywu',
     host: 'localhost',
     database: 'sensors',
-    password: 'Oc!(L2vp',
+    password: '[PASSWORD]',
     port: 5432
 });
 cltDB.connect(err => {
@@ -1900,7 +1900,7 @@ function AQIAlert(){
             if(countnum>0 && plug_status==0){
                 // sensor_alert = 1
                 plug_status = 1
-                device_toggle('oovason@gmail.com','882688Wu',cb=>{
+                device_toggle('oovason@gmail.com','[PASSWORD]',cb=>{
                     let response = cb.powerOn().then(cb3=>{
                         console.log(cb3)
                     })
@@ -1908,7 +1908,7 @@ function AQIAlert(){
             }else if(countnum == 0 && plug_status != 0){
                 // sensor_alert = 0
                 plug_status = 0
-                device_toggle('oovason@gmail.com','882688Wu',cb=>{
+                device_toggle('oovason@gmail.com','[PASSWORD]',cb=>{
                     let response = cb.powerOff().then(cb3=>{
                         console.log(cb3)
                     })
