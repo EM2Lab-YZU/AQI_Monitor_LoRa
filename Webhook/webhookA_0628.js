@@ -64,9 +64,9 @@ https.createServer(SERVER_CONFIG, app)
 //LineBot Config
 const line = require('@line/bot-sdk')
 const config = {
-    channelId: '1655741117',
-    channelSecret: '3c028d1e2f858b61976047f01d6aaf9a',
-    channelAccessToken: 'N4zeW3Hqr/hfSNkN546AKNgicO1VaOzB5TrZ85TrRdtZvg0QTCgjr/MLZLRacsxZWrN5G0X92Vtjsn7snxc74AFkLU9OANmlwBX2euzWRWXn0zU7xky3IeNRz7Xj1qoYEoLcFDyOVmJRQQweV0Fp6wdB04t89/1O/w1cDnyilFU='
+    channelId: '[channelId]',
+    channelSecret: '[channelSecret]',
+    channelAccessToken: '[channelAccessToken]'
 }
 const cltLine = new line.Client(config)
 app.get('/', function(req,resp) {

@@ -352,8 +352,8 @@ The **main LINE Bot webhook server** for Building A of the AQM system. This is t
 | Parameter | Value |
 |-----------|-------|
 | **HTTPS Port** | `9433` |
-| **LINE Channel ID** | `1655741117` |
-| **LINE Channel Secret** | `3c028d1e2f858b61976047f01d6aaf9a` |
+| **LINE Channel ID** | `[channelId]` |
+| **LINE Channel Secret** | `[channelSecret]` |
 | **Database** | PostgreSQL `sensors` (user: `hywu`) |
 | **Image Output Dir** | `../../ImgSrv/images/` |
 | **Image Server URL** | `https://em2lab.comm.yzu.edu.tw:3333/` |
@@ -493,7 +493,7 @@ A lightweight LINE Bot webhook server dedicated to **sensor registration status 
 | Parameter | Value |
 |-----------|-------|
 | **HTTPS Port** | `9500` |
-| **LINE Channel Secret** | `ccd88fa87cea4ae1290784e40ebbd39f` |
+| **LINE Channel Secret** | `[channelSecret]` |
 | **Database** | PostgreSQL `sensors` (user: `hywu`) |
 | **DB Notification Channel** | `regstatus_event` |
 | **Notification Recipient** | `U3d6bd27b9558db1e439126016ea7e112` (LINE User ID) |

@@ -5,9 +5,9 @@ process.env.TZ = 'Asia/Taipei'
 //LineBot Config
 const line = require('@line/bot-sdk')
 const config = {
-    // channelId: '1655778340',
-    channelSecret: 'ccd88fa87cea4ae1290784e40ebbd39f',
-    channelAccessToken: 'CYcc6VUMAt1F35gomnlrgB039UPFJTEwndgc4deQmd8YAX8jvG3ACjNhqL7BHGLYGsjVKilCewenOO4dV0yZqNLDPSN612JcPf594HRHv+/9xeOYq/aS9Q6AA90MhPCA6ByE4ppTAMTZOU2dtFPElAdB04t89/1O/w1cDnyilFU='
+    // channelId: '[channelId]',
+    channelSecret: '[channelSecret]',
+    channelAccessToken: '[channelAccessToken]'
 }
 const cltLine = new line.Client(config)
 
